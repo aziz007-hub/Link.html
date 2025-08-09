@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Proposal</title>
+<style>
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    flex-direction: column;
+  }
+  .hearts {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .heart {
+    position: absolute;
+    color: rgba(255, 255, 255, 0.7);
+    animation: floatUp 6s linear infinite;
+    font-size: 24px;
+  }
+  @keyframes floatUp {
+    0% { transform: translateY(100vh) scale(1); opacity: 1; }
+    100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+  }
+  .container {
+    z-index: 1;
+    text-align: center;
+  }
+  .hidden {
+    display: none;
+  }
+  .bear {
+    font-size: 100px;
+    animation: fadeIn 2s ease forwards, bounce 2s infinite alternate;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  @keyframes bounce {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-10px); }
+  }
+  .sign {
+    background: white;
+    padding: 15px 30px;
+    border-radius: 15px;
+    font-size: 1.5rem;
+    color: #ff4d6d;
+    margin-top: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  }
+  button {
+    padding: 12px 24px;
+    margin: 10px;
+    background-color: #ff4d6d;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+  }
+  button:hover {
+    background-color: #e84361;
+    transform: scale(1.05);
+  }
+</style>
+</head>
+<body>
+
+<div class="hearts" id="hearts"></div>
+
+<div class="container" id="start-screen">
+  <button onclick="showProposal()">Press me ❤️</button>
+</div>
+
+<div class="container hidden" id="proposal-screen">
+  <div class="bear">🧸</div>
+  <div class="sign">Will you be mine?</div>
+  <!-- Buttons removed as requested -->
+</div>
+
+<script>
+function showProposal() {
+  document.getElementById('start-screen').classList.add('hidden');
+  document.getElementById('proposal-screen').classList.remove('hidden');
+}
+
+// Floating hearts generator
+function createHeart() {
+  const heart = document.createElement('div');
+  heart.classList.add('heart');
+  heart.innerHTML = '❤️';
+  heart.style.left = Math.random() * 100 + 'vw';
+  heart.style.animationDuration = (3 + Math.random() * 3) + 's';
+  heart.style.fontSize = (16 + Math.random() * 24) + 'px';
+  document.getElementById('hearts').appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 6000);
+}
+setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
